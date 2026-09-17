@@ -1,0 +1,426 @@
+{
+  "_comment": "FDAD-DCT 设备拓扑。radars[0] 为原始程序 snapshot/T20_config_*.json 中的真实设备；source=demo 的条目为演示数据，可安全删除。",
+  "system": {
+    "window": {
+      "logoWidth": 46,
+      "logoHeight": 46,
+      "title": "无人机全域反制中枢"
+    },
+    "map": {
+      "database": "./map.sqlitedb",
+      "type": "SATELLITE",
+      "background": "#0b1017",
+      "zoomMin": 3,
+      "zoomMax": 18,
+      "source": "SATELLITE"
+    },
+    "nwk": {
+      "tcpAddr": "0.0.0.0",
+      "tcpPort": 5001,
+      "udpAddr": "0.0.0.0",
+      "udpPort": 5002
+    },
+    "uvbs": {
+      "trackCacheLength": 0,
+      "minWindowLength": 5
+    },
+    "radarOption": {
+      "models": [
+        "BWR-G12",
+        "BWR-G06",
+        "BWR-G03",
+        "BWR-G01",
+        "BWR-S01",
+        "BWR-A01",
+        "BWR-FP",
+        "BWR-T10",
+        "BWR-T18",
+        "BWR-T20",
+        "BWR-A10",
+        "BWR-A15",
+        "BWR-T15SE"
+      ],
+      "modes": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "trackDuration": 12,
+      "trackSelectMode": 1,
+      "trackStyle": 0,
+      "isRelativePos": false,
+      "freqMaps": [
+        {
+          "model": "G01",
+          "maxfreq": 5
+        },
+        {
+          "model": "G03",
+          "maxfreq": 5
+        },
+        {
+          "model": "G06",
+          "maxfreq": 3
+        },
+        {
+          "model": "G12",
+          "maxfreq": 3
+        },
+        {
+          "model": "A01",
+          "maxfreq": 7
+        },
+        {
+          "model": "A10",
+          "maxfreq": 12
+        },
+        {
+          "model": "A15",
+          "maxfreq": 12
+        },
+        {
+          "model": "T10",
+          "maxfreq": 3
+        },
+        {
+          "model": "T15SE",
+          "maxfreq": 5
+        },
+        {
+          "model": "T18",
+          "maxfreq": 5
+        },
+        {
+          "model": "T20",
+          "maxfreq": 7
+        }
+      ]
+    },
+    "cameraOptions": {
+      "displayMethod": 0
+    },
+    "functionSwitch": {
+      "alarmArea": true,
+      "camera": true,
+      "spectrum": true,
+      "UVIFF": false,
+      "dataPlayback": true,
+      "debugMode": false,
+      "touchScreenMode": false,
+      "rcsDisplay": false
+    },
+    "userData": {
+      "username": "admin",
+      "password": "Qwe1234",
+      "saved": true
+    },
+    "version": "v3.0.11"
+  },
+  "regions": [
+    {
+      "name": "塔城地区",
+      "id": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+      "createTime": 1769073137091,
+      "radars": [
+        {
+          "enable": true,
+          "id": "{4b416062-d978-47df-8d75-34cf84f0d3a1}",
+          "name": "T20",
+          "model": "BWR-T20",
+          "sn": "sn1234",
+          "source": "config",
+          "azimuth_coverage": 360,
+          "detection_range": 20000.0,
+          "coord": {
+            "lat": 44.15910968,
+            "lon": 80.41397825,
+            "azi": 183.0772
+          },
+          "nwk": {
+            "ip": "121.196.203.166",
+            "port": 6056,
+            "conv": 0,
+            "proto": "TCP"
+          },
+          "hardware": {
+            "freq": 2,
+            "cfar": 1,
+            "speed": 0,
+            "rcs": 0,
+            "workingMode": 1,
+            "scanRangeLow": 0,
+            "scanRangeHigh": 360,
+            "angleRangeLow": 0,
+            "angleRangeHigh": 360,
+            "heightRangeLow": -1000,
+            "heightRangeHigh": 10000,
+            "speedRangeLow": 0,
+            "speedRangeHigh": 1000,
+            "rcsRangeLow": 0,
+            "rcsRangeHigh": 10000
+          },
+          "display": {
+            "tail": 60,
+            "site": 0,
+            "aocLow": 0,
+            "aocHigh": 360,
+            "pitchWaveLevel": 1,
+            "typeFiltering": 0
+          },
+          "cameraAzimuth": 0.0,
+          "validCorners": []
+        },
+        {
+          "enable": true,
+          "id": "{a1f30c7e-2b41-4d9a-9c07-5e6b21d8f034}",
+          "name": "T18-东哨",
+          "model": "BWR-T18",
+          "sn": "snT18021",
+          "source": "demo",
+          "azimuth_coverage": 360.0,
+          "detection_range": 12000.0,
+          "coord": {
+            "lat": 44.1846,
+            "lon": 80.5231,
+            "azi": 270.0
+          },
+          "nwk": {
+            "ip": "192.168.8.101",
+            "port": 5001,
+            "conv": 0,
+            "proto": "TCP"
+          },
+          "hardware": {
+            "freq": 4,
+            "cfar": 1,
+            "speed": 0,
+            "rcs": 0,
+            "workingMode": 1,
+            "scanRangeLow": 0,
+            "scanRangeHigh": 360,
+            "angleRangeLow": 0,
+            "angleRangeHigh": 360,
+            "heightRangeLow": -500,
+            "heightRangeHigh": 6000,
+            "speedRangeLow": 0.0,
+            "speedRangeHigh": 800.0,
+            "rcsRangeLow": 0.0,
+            "rcsRangeHigh": 10000.0
+          },
+          "display": {
+            "tail": 40,
+            "site": 0,
+            "aocLow": 0,
+            "aocHigh": 360,
+            "pitchWaveLevel": 1,
+            "typeFiltering": 0
+          },
+          "cameraAzimuth": 0.0,
+          "validCorners": []
+        },
+        {
+          "enable": true,
+          "id": "{c7d92b55-8f10-4a6e-b3f1-2d9a7c40e881}",
+          "name": "G06-西南哨",
+          "model": "BWR-G06",
+          "sn": "snG06047",
+          "source": "demo",
+          "azimuth_coverage": 360.0,
+          "detection_range": 6000.0,
+          "coord": {
+            "lat": 44.1271,
+            "lon": 80.3312,
+            "azi": 45.0
+          },
+          "nwk": {
+            "ip": "192.168.8.102",
+            "port": 5001,
+            "conv": 0,
+            "proto": "UDP"
+          },
+          "hardware": {
+            "freq": 3,
+            "cfar": 1,
+            "speed": 0,
+            "rcs": 0,
+            "workingMode": 1,
+            "scanRangeLow": 0,
+            "scanRangeHigh": 360,
+            "angleRangeLow": 0,
+            "angleRangeHigh": 360,
+            "heightRangeLow": -300,
+            "heightRangeHigh": 4000,
+            "speedRangeLow": 0.0,
+            "speedRangeHigh": 600.0,
+            "rcsRangeLow": 0.0,
+            "rcsRangeHigh": 10000.0
+          },
+          "display": {
+            "tail": 40,
+            "site": 0,
+            "aocLow": 0,
+            "aocHigh": 360,
+            "pitchWaveLevel": 1,
+            "typeFiltering": 0
+          },
+          "cameraAzimuth": 0.0,
+          "validCorners": []
+        }
+      ],
+      "alarmAreas": [
+        {
+          "id": "{e11c4a90-7d31-4c85-9a2b-6f0e5d7a1b20}",
+          "name": "核心保护区",
+          "type": "SHIELD",
+          "regionId": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+          "createTime": 1769073200000,
+          "enable": false,
+          "color": "#ff3b30",
+          "points": [
+            {
+              "lat": 44.1745,
+              "lon": 80.398
+            },
+            {
+              "lat": 44.1745,
+              "lon": 80.43
+            },
+            {
+              "lat": 44.1437,
+              "lon": 80.43
+            },
+            {
+              "lat": 44.1437,
+              "lon": 80.398
+            }
+          ]
+        },
+        {
+          "id": "{f42a8b16-9c05-4e7d-8a13-7b3c9d5e0a77}",
+          "name": "外围警戒区",
+          "type": "SHIELD",
+          "regionId": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+          "createTime": 1769073300000,
+          "enable": false,
+          "color": "#ffb020",
+          "points": [
+            {
+              "lat": 44.206,
+              "lon": 80.348
+            },
+            {
+              "lat": 44.206,
+              "lon": 80.488
+            },
+            {
+              "lat": 44.112,
+              "lon": 80.488
+            },
+            {
+              "lat": 44.112,
+              "lon": 80.348
+            }
+          ]
+        }
+      ],
+      "cameras": [
+        {
+          "id": "{5e7d1c02-3a48-4b19-8f62-9d0a1e6b3c44}",
+          "name": "摄像机#0001",
+          "source": "demo",
+          "enable": true,
+          "regionId": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+          "radarId": "{4b416062-d978-47df-8d75-34cf84f0d3a1}",
+          "coord": {
+            "lat": 44.15910968,
+            "lon": 80.41397825,
+            "alt": 12.0
+          },
+          "trackMode": 1,
+          "calibrated": true,
+          "ptz": {
+            "pan": 183.1,
+            "tilt": 2.4,
+            "zoom": 12.0,
+            "focus": 42.0,
+            "iris": 55.0
+          },
+          "fov": {
+            "horizontal": 6.2,
+            "vertical": 3.5,
+            "ccdWidth": 6.4,
+            "ccdHeight": 3.6,
+            "minFocus": 6.0
+          },
+          "nwk": {
+            "ip": "192.168.8.150",
+            "port": 8000,
+            "proto": "TCP"
+          }
+        },
+        {
+          "id": "{9b3e5f71-6c24-4a08-b7d5-1e8f2a4c6b19}",
+          "name": "摄像机#0002",
+          "source": "demo",
+          "enable": true,
+          "regionId": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+          "radarId": "{a1f30c7e-2b41-4d9a-9c07-5e6b21d8f034}",
+          "coord": {
+            "lat": 44.1846,
+            "lon": 80.5231,
+            "alt": 10.0
+          },
+          "trackMode": 0,
+          "calibrated": false,
+          "ptz": {
+            "pan": 268.0,
+            "tilt": 1.2,
+            "zoom": 4.0,
+            "focus": 30.0,
+            "iris": 48.0
+          },
+          "fov": {
+            "horizontal": 18.5,
+            "vertical": 10.4,
+            "ccdWidth": 6.4,
+            "ccdHeight": 3.6,
+            "minFocus": 6.0
+          },
+          "nwk": {
+            "ip": "192.168.8.151",
+            "port": 8000,
+            "proto": "TCP"
+          }
+        }
+      ],
+      "spectrums": [
+        {
+          "id": "{7c2f9d40-5b18-4e63-a0d7-3f1b8c5e29a6}",
+          "name": "频谱侦测#1",
+          "source": "demo",
+          "enable": true,
+          "regionId": "{6c01f677-ba8e-439e-943f-73828a504f08}",
+          "coord": {
+            "lat": 44.152,
+            "lon": 80.426,
+            "alt": 8.0
+          },
+          "nwk": {
+            "ip": "127.0.0.1",
+            "port": 6667
+          },
+          "jammer": false,
+          "band": [
+            300,
+            6000
+          ],
+          "deviceType": "Drone IFF Base Station"
+        }
+      ]
+    }
+  ],
+  "_migr": {
+    "scan_rate_4to1": 1
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "name": "admin",
+      "realName": "系统管理员",
+      "role": "admin",
+      "perms": [
+        "*"
+      ],
+      "enabled": true,
+      "salt": "35b138a0d142e005900c83b0384968f8",
+      "pwd": "68a2ec36db0ba21941aa42db5f411785b0c989228f4526c61db4457ca39ac3da",
+      "createdTs": 1789471796940,
+      "lastLoginTs": 1789618937913,
+      "pwdChangedTs": 1789471796940
+    }
+  ],
+  "sessions": {
+    "0bc247b6a5f6d777023c996e9e65ab7dbd05f5d55b023973": {
+      "user": "admin",
+      "role": "admin",
+      "perms": [
+        "*"
+      ],
+      "ts": 1789614697362
+    },
+    "5e2e54267b31c405a58ab2bf0ad60fe5054395fcead597b5": {
+      "user": "admin",
+      "role": "admin",
+      "perms": [
+        "*"
+      ],
+      "ts": 1789614849115
+    },
+    "4b0e70b0a0d5adfaf39e39e40c8386a53c89a80a0663dc12": {
+      "user": "admin",
+      "role": "admin",
+      "perms": [
+        "*"
+      ],
+      "ts": 1789618937915
+    }
+  }
+}

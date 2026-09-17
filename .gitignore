@@ -1,2 +1,9 @@
 node_modules/
 .vscode/
+__pycache__/
+*.py[cod]
+*.log
+*.err
+.cache/
+.idea/
+web-terminal/config/ssl/*.key

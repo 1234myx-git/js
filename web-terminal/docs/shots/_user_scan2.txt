@@ -1,0 +1,12 @@
+IMG 875x715 ch=3
+DASHN=7735
+DASHC0 size=1686 bbox=0,138~447,714 ang=84.1 len=449 duty=0.97 rgb=(25,45,55)
+DASHC1 size=798 bbox=672,4~874,447 ang=2.8 len=442 duty=0.97 rgb=(25,45,55)
+DASHC2 size=671 bbox=449,5~479,542 ang=180.0 len=537 duty=0.97 rgb=(29,67,79)
+DASHC3 size=393 bbox=31,127~383,166 ang=89.8 len=352 duty=0.97 rgb=(27,50,61)
+DASHC4 size=224 bbox=171,200~174,417 ang=180.0 len=217 duty=0.97 rgb=(26,45,55)
+DASHC5 size=145 bbox=765,542~769,676 ang=180.0 len=134 duty=0.97 rgb=(27,54,58)
+WEDGEN=230
+WEDGE centroid=(613,583) axis_ang_screen=98.4
+WEDGE tip~(370,712) end=lo nlo=5 nhi=9
+WEDGE azhist(top) 39:9 42:14 45:13 48:13 51:23 54:17 57:10 60:9 63:8 66:8 75:21 78:38

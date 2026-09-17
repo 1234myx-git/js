@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="fdad-build" content="20260916-48">
+<title>无人机全域反制中枢 · FDAD-DCT v3.0.11</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%2335e08a' stroke-width='2'/><circle cx='16' cy='16' r='3' fill='%2335e08a'/><path d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%2335e08a' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="css/app.css?v=20260916k">
+</head>
+<body>
+
+<!-- =====================================================================
+     图标库（内联 SVG sprite）
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-radar"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7a5 5 0 1 0 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".65"/><path d="M12 12 19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></g>
+    <g id="i-settings"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 7.5l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.6V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.1z" fill="none" stroke="currentColor" stroke-width="1.5"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12h3.5M19 12h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-camera"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2a1.5 1.5 0 0 0 1.25-.67l.8-1.2A1.5 1.5 0 0 1 9.99 4.4h4.02a1.5 1.5 0 0 1 1.24.67l.8 1.2A1.5 1.5 0 0 0 17.3 7h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+    <g id="i-shield"><path d="M12 2.5 4.5 5.5v6c0 4.7 3.2 9 7.5 10.5 4.3-1.5 7.5-5.8 7.5-10.5v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12.2l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-alarm"><path d="M12 3.6c-3.5 0-6 2.7-6 6.2v5l-1.6 2.6a.8.8 0 0 0 .7 1.2h13.8a.8.8 0 0 0 .7-1.2L18 14.8v-5c0-3.5-2.5-6.2-6-6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 20.4a2.6 2.6 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="i-spectrum"><path d="M2 12h2.6l1.5-6 2.2 12.5L10.9 4l2.1 16 2.2-11.5L17 12h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-list"><path d="M8 6.5h13M8 12h13M8 17.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.6" cy="6.5" r="1.5" fill="currentColor"/><circle cx="3.6" cy="12" r="1.5" fill="currentColor"/><circle cx="3.6" cy="17.5" r="1.5" fill="currentColor"/></g>
+    <g id="i-play"><path d="M7 4.8v14.4L19.5 12z" fill="currentColor"/></g>
+    <g id="i-pause"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></g>
+    <g id="i-prev"><path d="M17.5 5v14L7.5 12z" fill="currentColor"/><rect x="4.6" y="5" width="2.4" height="14" fill="currentColor"/></g>
+    <g id="i-next"><path d="M6.5 5v14L16.5 12z" fill="currentColor"/><rect x="17" y="5" width="2.4" height="14" fill="currentColor"/></g>
+    <g id="i-reset"><path d="M4 12a8 8 0 1 1 2.6 5.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 6.5V12h5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-user"><circle cx="12" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c0-3.9 3.4-6.4 7.5-6.4s7.5 2.5 7.5 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="i-lock"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+    <g id="i-power"><path d="M12 3.5v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.8 6.4a7.6 7.6 0 1 0 10.4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+    <g id="i-plus"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+    <g id="i-minus"><path d="M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+    <g id="i-up"><path d="M12 5.5v13M6 11l6-5.5 6 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-down"><path d="M12 18.5v-13M6 13l6 5.5 6-5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-left"><path d="M18.5 12h-13M13 6 7.5 12l5.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-right"><path d="M5.5 12h13M11 6l5.5 6-5.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-download"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.2V12l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="i-search"><circle cx="10.6" cy="10.6" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.4 15.4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+    <g id="i-grid"><rect x="3.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+    <g id="i-map"><path d="M9 4 3.5 6.2v13.6L9 17.6l6 2.2 5.5-2.2V4L15 6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v13.6M15 6.2v13.6" stroke="currentColor" stroke-width="1.5"/></g>
+    <g id="i-save"><path d="M5 4.5h10L19.5 9v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 4.5v5h6v-5M8 19.5v-5.5h8v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></g>
+    <g id="i-edit"><path d="M4.5 19.5h4L19 9a2.4 2.4 0 0 0-3.4-3.4L5.1 16.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.5 6.5 3.4 3.4" stroke="currentColor" stroke-width="1.6"/></g>
+    <g id="i-trash"><path d="M4.5 6.5h15M9 6.5V4.8a1.2 1.2 0 0 1 1.2-1.2h3.6A1.2 1.2 0 0 1 15 4.8v1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.5 6.5 7.6 20h8.8l1.1-13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></g>
+    <g id="i-link"><path d="M10 13.4a3.6 3.6 0 0 0 5.2 0l2.9-2.9a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 10.6a3.6 3.6 0 0 0-5.2 0l-2.9 2.9a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.2" fill="currentColor"/></g>
+    <g id="i-palette"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 2.1-.9 2.1-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.4-.7-.4-1.1 0-1 .8-1.8 1.8-1.8h1.5a4 4 0 0 0 4-4c0-4-4-6.9-8.5-6.9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.8" cy="11.5" r="1.3" fill="currentColor"/><circle cx="10.6" cy="7.8" r="1.3" fill="currentColor"/><circle cx="15.4" cy="8.4" r="1.3" fill="currentColor"/></g>
+    <g id="i-wave"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></g>
+    <g id="i-crop"><path d="M6.5 3v14.5H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h14.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-tag"><path d="M3.5 11.4V5.5a2 2 0 0 1 2-2h5.9a2 2 0 0 1 1.4.6l7.3 7.3a2 2 0 0 1 0 2.8l-5.9 5.9a2 2 0 0 1-2.8 0L3.9 12.8a2 2 0 0 1-.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.4" cy="8.4" r="1.5" fill="currentColor"/></g>
+    <g id="i-eye"><path d="M2.6 12S6 5.6 12 5.6 21.4 12 21.4 12 18 18.4 12 18.4 2.6 12 2.6 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+    <g id="i-eye-off"><path d="M4.2 4.2l15.6 15.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 5.8a9.6 9.6 0 0 1 2-.2c6 0 9.4 6.4 9.4 6.4a17.9 17.9 0 0 1-2.8 3.7M6.3 7.9A16.7 16.7 0 0 0 2.6 12S6 18.4 12 18.4a9.3 9.3 0 0 0 3.1-.55" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.9 9.9a3.1 3.1 0 0 0 4.25 4.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="i-sound"><path d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.2 9a4.4 4.4 0 0 1 0 6M17.8 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="i-mute"><path d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="i-toast"><path d="M4 5.5h16v10.5H9.5L5.5 19.5v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     登录页 LoginDialog
+     ===================================================================== -->
+<div id="login">
+  <!-- 雷达背景（内联 SVG：离线可用、随缩放清晰、跟随主题） -->
+  <div class="login-radar" aria-hidden="true">
+    <svg viewBox="0 0 800 800">
+      <defs>
+        <radialGradient id="lrSweep" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#35e08a" stop-opacity=".40"/>
+          <stop offset=".55" stop-color="#35e08a" stop-opacity=".13"/>
+          <stop offset="1" stop-color="#35e08a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g fill="none" stroke="#35e08a">
+        <circle cx="400" cy="400" r="90"  stroke-opacity=".20" stroke-width="1.2"/>
+        <circle cx="400" cy="400" r="180" stroke-opacity=".16" stroke-width="1.2"/>
+        <circle cx="400" cy="400" r="270" stroke-opacity=".13" stroke-width="1.2"/>
+        <circle cx="400" cy="400" r="360" stroke-opacity=".30" stroke-width="1.6"/>
+        <circle cx="400" cy="400" r="366" stroke-opacity=".26" stroke-width="9"   stroke-dasharray="1.6 30.34"/>
+        <circle cx="400" cy="400" r="362" stroke-opacity=".42" stroke-width="14"  stroke-dasharray="3 186.5"/>
+      </g>
+      <path d="M40 400h720M400 40v720" stroke="#35e08a" stroke-opacity=".14" stroke-width="1.2"/>
+      <g class="lr-sweep">
+        <path d="M400 400 L400 44 A356 356 0 0 1 722.6 249.6 Z" fill="url(#lrSweep)"/>
+        <path d="M400 400 L722.6 249.6" stroke="#7dffc0" stroke-opacity=".5" stroke-width="1.6"/>
+      </g>
+      <g>
+        <circle class="lr-blip" cx="545" cy="300" r="4"   fill="#35e08a"/>
+        <circle class="lr-blip" cx="255" cy="480" r="3.4" fill="#35e08a" style="animation-delay:.9s"/>
+        <circle class="lr-blip" cx="470" cy="610" r="3.2" fill="#ffb454" style="animation-delay:1.7s"/>
+        <circle class="lr-blip" cx="620" cy="520" r="3.6" fill="#4fc3f7" style="animation-delay:2.3s"/>
+        <circle class="lr-blip" cx="300" cy="220" r="3"   fill="#ff4257" style="animation-delay:2.8s"/>
+      </g>
+      <circle cx="400" cy="400" r="4.5" fill="#35e08a"/>
+    </svg>
+  </div>
+  <form class="login-box" id="loginForm" autocomplete="off">
+    <div class="login-logo"><svg viewBox="0 0 24 24"><use href="#i-radar"/></svg></div>
+    <div class="login-title" id="loginTitle">无人机全域反制中枢</div>
+    <div class="login-sub" id="loginSub">Full-Domain Anti-Drone System</div>
+
+    <div class="login-field">
+      <label>用户名</label>
+      <div class="login-input">
+        <svg viewBox="0 0 24 24"><use href="#i-user"/></svg>
+        <input type="text" id="lgUser" placeholder="请输入用户名" value="admin" autocomplete="username">
+      </div>
+    </div>
+    <div class="login-field">
+      <label>密码</label>
+      <div class="login-input" id="pwBox">
+        <svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+        <input type="password" id="lgPass" placeholder="请输入密码" value="Qwe1234" autocomplete="current-password">
+        <button type="button" class="pw-toggle" id="pwToggle" aria-label="显示密码"
+                title="显示 / 隐藏密码">
+          <svg class="show" viewBox="0 0 24 24"><use href="#i-eye"/></svg>
+          <svg class="hide" viewBox="0 0 24 24"><use href="#i-eye-off"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="login-row">
+      <label class="chk"><input type="checkbox" id="lgRemember" checked> 记住密码</label>
+      <span class="mono" style="color:var(--fg-3)">雷达反制终端</span>
+    </div>
+
+    <button class="btn-login" type="submit">登  录</button>
+    <div class="login-err" id="lgErr"></div>
+    <div class="login-ver" id="lgVer">version: v3.0.11</div>
+  </form>
+</div>
+
+<!-- =====================================================================
+     主界面
+     ===================================================================== -->
+<div id="app">
+
+  <!-- ---------- 标题栏 MainTitleBar ---------- -->
+  <header class="titlebar">
+    <div class="tb-logo">
+      <div class="mark"><svg viewBox="0 0 24 24" style="color:var(--accent)"><use href="#i-radar"/></svg></div>
+      <div class="tb-titles">
+        <div class="tb-t1">无人机全域反制中枢</div>
+        <div class="tb-t2">Full-Domain Anti-Drone System</div>
+      </div>
+    </div>
+
+    <nav class="tb-nav" id="tbNav">
+      <button class="nav-btn" data-panel="radars"><svg viewBox="0 0 24 24"><use href="#i-radar"/></svg><span>雷达列表</span></button>
+      <button class="nav-btn" data-panel="cameras"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg><span>光电列表</span></button>
+      <button class="nav-btn" data-panel="alarmArea"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg><span>警区列表</span></button>
+      <button class="nav-btn" data-panel="deviceMgr"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>设备管理</span></button>
+      <button class="nav-btn" data-panel="alarmInfo"><svg viewBox="0 0 24 24"><use href="#i-alarm"/></svg><span>报警信息</span><i class="bdg hidden" id="alarmBadge">0</i></button>
+      <button class="nav-btn" data-panel="spectrum"><svg viewBox="0 0 24 24"><use href="#i-spectrum"/></svg><span>侦测反制</span></button>
+      <button class="nav-btn" data-panel="targetInfo"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg><span>目标信息</span></button>
+      <button class="nav-btn" data-panel="playback"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg><span>数据回放</span></button>
+      <button class="nav-btn" data-panel="config"><svg viewBox="0 0 24 24"><use href="#i-settings"/></svg><span>系统设置</span></button>
+    </nav>
+
+    <div class="tb-right">
+      <div class="tb-clock">
+        <div class="t mono" id="clockT">--:--:--</div>
+        <div class="d mono" id="clockD">----/--/--</div>
+      </div>
+      <div class="tb-user" title="点击配置个人资料（修改密码 / 头像 / 联系电话 / 单位 / 部门 / 职务）"><img id="curAvatar" class="hidden" alt=""><svg viewBox="0 0 24 24"><use href="#i-user"/></svg><span id="curUser">admin</span></div>
+      <button class="icon-btn" id="btnTheme" title="切换主题（深色/亮色/彩色）"><svg viewBox="0 0 24 24"><use href="#i-palette"/></svg></button>
+      <button class="icon-btn" id="btnHelp" title="关于"><svg viewBox="0 0 24 24"><use href="#i-info"/></svg></button>
+      <button class="icon-btn danger" id="btnLogout" title="退出登录"><svg viewBox="0 0 24 24"><use href="#i-power"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ---------- 主体三栏 ---------- -->
+  <div class="main">
+
+    <!-- 左：模块信息栏（跟随顶部菜单切换显示对应信息，不再固定显示设备分类） -->
+    <aside class="sidebar">
+      <!-- 设备信息分类（原顶部标题栏统计，两行显示） -->
+      <div class="side-sec">设备信息</div>
+      <div class="side-devs" id="sideDevs">
+        <div class="sd" title="雷达数量（在线/总数）">
+          <span class="dot" id="rdDot"></span>
+          <span class="nm">雷达数量</span>
+          <span class="val mono">在线 <b id="rdOnline">0</b>/<b id="rdTotal">0</b></span>
+        </div>
+        <div class="sd" title="相机数量（在线/总数）">
+          <span class="dot" id="cmDot"></span>
+          <span class="nm">相机数量</span>
+          <span class="val mono">在线 <b id="cmOnline">0</b>/<b id="cmTotal">0</b></span>
+        </div>
+      </div>
+
+      <!-- 显示控制（原态势图顶部工具条，合并至左侧显示框） -->
+      <div class="side-sec">显示控制</div>
+      <div class="side-tools" id="sideTools">
+        <div class="vt-card">
+          <div class="lbl">显示模式</div>
+          <div class="seg" id="segMode">
+            <button data-mode="PPI">PPI 极坐标</button>
+            <button data-mode="GEO" class="on">GEO 地理</button>
+          </div>
+        </div>
+        <!-- 量程档位卡已按 2026-09-16 反馈删除（缩放/自适应仍可调整量程） -->
+        <div class="vt-card" id="geoCard">
+          <div class="lbl">底图</div>
+          <div class="seg wrap" id="segMap">
+            <button data-map="SATELLITE" class="on" title="Esri 全球卫星影像（无需 Key）">卫星</button>
+            <button data-map="HYBRID" title="卫星影像 + 地名边界">混合</button>
+            <button data-map="STREET" title="OpenStreetMap 街道图">街道</button>
+            <button data-map="TOPO" title="Esri 世界地形图（免费）：等高线/水系/道路">地形</button>
+            <button data-map="DARK" title="Carto 深色底图：与指挥中心风格一致">深色</button>
+            <button data-map="SCHEMA" title="内置离线矢量底图，完全无需网络">示意</button>
+            <button data-map="OFFLINE" title="读取本地 MBTiles / map.sqlitedb">离线</button>
+          </div>
+        </div>
+        <div class="vt-card">
+          <div class="lbl">操作 / 设备显示</div>
+          <div class="btn-group">
+            <button class="btn sm" id="btnAutoRange"><svg viewBox="0 0 24 24"><use href="#i-crop"/></svg>自适应</button>
+            <button class="btn sm" id="btnPin"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg>标记</button>
+            <button class="btn sm" id="btnClearPin">清除标记</button>
+          </div>
+          <select class="dev-select" id="devFilter" title="选择要在态势图上显示的设备图标与名称" style="margin-top:5px">
+            <option value="all" selected>全部设备</option>
+            <option value="none">不显示设备</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="side-body" id="sideBody"></div>
+      <div class="side-foot" id="sideFoot">
+        <button data-act="addRegion"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-plus"/></svg>添加区域</button>
+        <button data-act="addRadar"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-plus"/></svg>添加雷达</button>
+        <button data-act="addCamera"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-plus"/></svg>添加光电</button>
+        <button data-act="addAlarmArea"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-plus"/></svg>添加警区</button>
+        <button data-act="drawAlarmArea"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-crop"/></svg>绘制警区</button>
+        <button data-act="addSpectrum"><svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-plus"/></svg>添加侦测</button>
+      </div>
+    </aside>
+
+    <!-- 中：态势显示 -->
+    <section class="viewport" id="viewport">
+      <canvas id="tactical"></canvas>
+
+      <!-- 左侧面板收起/展开手柄（快捷键 [，\ 复位） -->
+      <button class="pane-handle left" id="hdLeft" title="收起左侧设备树"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+
+      <div class="overlay-title mono" id="vpTitle">TACTICAL SITUATION DISPLAY · PPI</div>
+
+      <!-- 图层 -->
+      <div class="vp-layers">
+        <div class="vt-card">
+          <div class="lbl">图层</div>
+          <label class="layer-row"><input type="checkbox" data-layer="showTail" checked> 轨迹线</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showLabel" checked> 目标标牌</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showAlarmArea" checked> 警区</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showCamera" checked> 光电视场</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showGrid" checked> 方位刻度</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showSweep" checked> 扫描线</label>
+          <label class="layer-row"><input type="checkbox" data-layer="showUnresolved" checked> 未解析点</label>
+        </div>
+      </div>
+
+      <!-- 缩放比例（2026-09-16：原左侧地图元信息行删除，量程以缩放比例显示在缩放控件上方） -->
+      <div class="vp-scale mono" id="vpScale" title="屏幕比例尺：1px 对应的实际距离 / 1:N（按 96dpi 折算）">-</div>
+      <!-- 缩放控制（主界面右下角常驻，PPI/GEO 通用） -->
+      <div class="vp-zoom" id="vpZoom">
+        <button class="zb" id="btnZoomIn" title="放大（也可用鼠标滚轮）"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+        <button class="zb" id="btnZoomOut" title="缩小（也可用鼠标滚轮）"><svg viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
+        <button class="zb" id="btnZoomFit" title="复位视野"><svg viewBox="0 0 24 24"><use href="#i-reset"/></svg></button>
+      </div>
+
+      <!-- 图例（类型码 0~7，依据原程序 pqtargetmodeldata.cpp 枚举；符号与态势图图形一致） -->
+      <div class="vp-legend" id="legend">
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="#ff5c7a" stroke-width="2"><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 9.5 6 6M14.5 9.5 18 6M9.5 14.5 6 18M14.5 14.5 18 18"/><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg>无人机</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#ffb454"><path d="M12 2.6 13.7 9.2 21.6 13.5 21.6 15.5 13.5 14.2 14 18.8 16.5 21 12 19.6 7.5 21 10 18.8 10.5 14.2 2.4 15.5 2.4 13.5 10.3 9.2z"/></svg>民航</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#39a0ed"><ellipse cx="8" cy="8" rx="3" ry="1.7"/><circle cx="10.8" cy="6.6" r="1"/><path d="M11.6 6.4 14 6 12.3 7.4z"/><path d="M5.3 8.1 2 6.3 2.6 9.5z"/><path d="M7.3 6.9 5.5 3 10 6.4z"/><ellipse cx="17" cy="14" rx="3" ry="1.7"/><circle cx="19.8" cy="12.6" r="1"/><path d="M20.6 12.4 23 12 21.3 13.4z"/><path d="M14.3 14.1 11 12.3 11.6 15.5z"/><path d="M16.3 12.9 14.5 9 19 12.4z"/><ellipse cx="10" cy="18.5" rx="3" ry="1.7"/><circle cx="12.8" cy="17.1" r="1"/><path d="M13.6 16.9 16 16.5 14.3 17.9z"/><path d="M7.3 18.6 4 16.8 4.6 20z"/><path d="M9.3 17.4 7.5 13.5 12 16.9z"/></svg>鸟群</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#3ddc97"><ellipse cx="11" cy="14" rx="6" ry="3.4"/><circle cx="16.7" cy="11.4" r="2"/><path d="M18.2 11 22 10.4 19 12.6z"/><path d="M5.4 14.2 1 11.6 2 16.2z"/><path d="M10 12.7 7.4 5 15.2 10.8z"/></svg>鸟</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#a8763e"><rect x="6.5" y="5.5" width="11" height="6" rx="1.5"/><rect x="3.5" y="10" width="17" height="7" rx="1.8"/><circle cx="8" cy="18.5" r="2.1"/><circle cx="16" cy="18.5" r="2.1"/></svg>车</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#c9a227"><circle cx="12" cy="6.4" r="3.1"/><path d="M4.8 21c0-4.6 3.1-7.6 7.2-7.6s7.2 3 7.2 7.6z"/></svg>人</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#5d7a9e"><path d="M12 3.5 22 20.5H2z"/></svg>未识别</div>
+        <div class="li"><svg class="sym" viewBox="0 0 24 24" fill="#35e08a"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/></svg>雷达站</div>
+        <div class="li"><span class="sym" style="background:#ff3b30;border-radius:2px"></span>警戒区</div>
+      </div>
+
+      <!-- 滚轮缩放提示 -->
+      <div class="wheel-hint" id="wheelHint">滚轮缩放 · 拖拽平移</div>
+
+      <!-- 鼠标信息 MapMouseInfoWidget / MapMousePostionWidget -->
+      <div class="vp-mouseinfo" id="mouseInfo">
+        <div>GPS坐标(DDD)：<b id="miDDD">-- , --</b></div>
+        <div>GPS坐标(DMS)：<b id="miDMS">--</b></div>
+        <div>距离(m)：<b id="miDist">-</b> &nbsp; 方位(°)：<b id="miAzi">-</b></div>
+      </div>
+
+      <!-- 目标详情浮层 -->
+      <div class="detail-pop hidden" id="detailPop"></div>
+    </section>
+
+    <!-- 右：功能面板（浮层）——点顶部菜单单独显示，右上角 ✕ 关闭 -->
+    <aside class="dock" id="dockPanel">
+      <div class="dock-head">
+        <svg viewBox="0 0 24 24"><use href="#i-info"/></svg>
+        <span id="dockTitle">目标信息</span>
+        <span class="grow"></span>
+        <button class="icon-btn" id="dockClose" title="关闭面板"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="dock-body" id="dockBody">
+        <!-- 各面板由 js/panels.js 动态填充 -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ---------- 状态栏 MainStatusBar ---------- -->
+  <footer class="statusbar">
+    <span class="it"><i class="led on" id="ledNet"></i>网络 <b id="sbNet">已连接</b></span>
+    <span class="it">帧号 <b id="sbFrame">0</b></span>
+    <span class="it">航迹 <b id="sbTracks">0</b></span>
+    <span class="it">累计航迹点 <b id="sbRows">0</b></span>
+    <span class="grow"></span>
+    <span class="it alert-mode" id="alertModeWrap">
+      <svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-alarm"/></svg>
+      告警提示
+      <button class="mini-btn" id="alarmModeBtn" data-mode="flash"
+              title="切换告警提示方式：弹出提示 / 仅角标（不打扰操作） / 关闭">弹出</button>
+      <div class="mode-menu" id="alarmModeMenu">
+        <button data-mode="flash"><b>弹出提示</b><i>告警角标 + 节流弹出（默认）</i></button>
+        <button data-mode="quiet"><b>仅角标</b><i>只更新角标与列表，不弹提示</i></button>
+        <button data-mode="off"><b>关闭提示</b><i>完全静默，仅面板内可见</i></button>
+      </div>
+    </span>
+    <span class="it alert-mode" id="soundWrap">
+      <svg viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-sound"/></svg>
+      声音
+      <button class="mini-btn" id="soundBtn" data-on="0"
+              title="告警声音提示：点击开关，菜单中可调音量">关</button>
+      <div class="mode-menu" id="soundMenu">
+        <button data-act="on"><b>开启声音</b><i>告警时播放提示音（紧急/普通不同音色）</i></button>
+        <button data-act="off"><b>关闭声音</b><i>静音</i></button>
+        <div class="vol-row"><span>音量</span><input type="range" id="soundVol" min="0" max="100" value="60"><b id="soundVolVal">60</b></div>
+      </div>
+    </span>
+    <span class="it">倍速
+      <select class="sb-sel" id="sbSpeed" title="数据回放倍速（下拉选择）">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="2">2x</option>
+        <option value="4">4x</option>
+        <option value="8">8x</option>
+        <option value="16">16x</option>
+      </select>
+    </span>
+    <button class="it upd hidden" id="sbUpdate" title="检测到前端有更新，点击刷新加载">⟳ 有新版本</button>
+  </footer>
+</div>
+
+<!-- 提示层 -->
+<div id="toasts"></div>
+<!-- 模态容器 -->
+<div id="modalRoot"></div>
+
+<script src="js/tactical.js?v=20260916y"></script>
+<script src="js/offline.js?v=20260916m"></script>
+<script src="js/api.js?v=20260915e"></script>
+<script src="js/panels.js?v=20260916v"></script>
+<script src="js/app.js?v=20260916p"></script>
+
+<script>
+(function () {
+  function flush(txt) {
+    var pre = document.getElementById('__diag');
+    if (!pre) { pre = document.createElement('pre'); pre.id = '__diag'; document.body.appendChild(pre); }
+    pre.textContent = '@@DIAG@@\n' + txt + '\n@@END@@';
+  }
+  function run() {
+    try {
+      var App = window.FDAD, T = App.tactical;
+      var cv = document.getElementById('tactical'), ctx = cv.getContext('2d');
+      var W = cv.width, H = cv.height;
+      function snap() { return ctx.getImageData(0, 0, W, H).data; }
+      function drawDiff(a, b) {           // 白 = 两帧不同的像素
+        var out = ctx.createImageData(W, H);
+        for (var i = 0; i < a.length; i += 4) {
+          var d = (Math.abs(a[i]-b[i]) + Math.abs(a[i+1]-b[i+1]) + Math.abs(a[i+2]-b[i+2])) > 6 ? 255 : 0;
+          out.data[i] = out.data[i+1] = out.data[i+2] = d;
+          out.data[i+3] = 255;
+        }
+        return out;
+      }
+      var img0 = ctx.createImageData(W, H);   // 汇总图：黑色画布，白=差异
+      var g0 = img0.data;
+      function accDiff(a, b, tag, report) {
+        var n = 0;
+        for (var i = 0; i < a.length; i += 4) {
+          var d = (Math.abs(a[i]-b[i]) + Math.abs(a[i+1]-b[i+1]) + Math.abs(a[i+2]-b[i+2])) > 6;
+          if (d) { n++; g0[i] = g0[i+1] = g0[i+2] = 255; }
+          g0[i+3] = 255;
+        }
+        report.push(tag + ': n=' + n);
+      }
+      var rep = [];
+      var save = {};
+      var layers = {
+        alarm: function () { T.devices.alarmAreas = []; },
+        rings: function () { save.rings = T._drawRings; T._drawRings = function(){}; },
+        azim:  function () { save.azim = T._drawAzimuth; T._drawAzimuth = function(){}; },
+        sweep: function () { save.sweep = T._drawSweep; T._drawSweep = function(){}; },
+        radars:function () { save.radars = T._drawRadars; T._drawRadars = function(){}; },
+        cams:  function () { save.cams = T._drawCameras; T._drawCameras = function(){}; },
+        specs: function () { save.specs = T._drawSpectrums; T._drawSpectrums = function(){}; },
+        tracks:function () { var b = T.tracks; T.tracks = new Map(); save.tracks = function(){ T.tracks = b; }; },
+        pins:  function () { save.pins = T._drawPins; T._drawPins = function(){}; }
+      };
+      var restoreDefs = {
+        alarm: function () { T.devices.alarmAreas = App.devices.regions[0].alarmAreas || []; },
+        rings: function () { T._drawRings = save.rings; },
+        azim:  function () { T._drawAzimuth = save.azim; },
+        sweep: function () { T._drawSweep = save.sweep; },
+        radars:function () { T._drawRadars = save.radars; },
+        cams:  function () { T._drawCameras = save.cams; },
+        specs: function () { T._drawSpectrums = save.specs; },
+        tracks:function () { save.tracks(); },
+        pins:  function () { T._drawPins = save.pins; }
+      };
+      T.draw();
+      var base = snap();
+      for (var k in layers) {
+        layers[k]();
+        T.draw();
+        accDiff(base, snap(), k, rep);
+        restoreDefs[k]();
+        T.draw();
+      }
+      // 把汇总差异图放大 2 倍输出（便于看清细虚线）
+      var out = document.createElement('canvas');
+      out.width = W; out.height = H;
+      out.getContext('2d').putImageData(img0, 0, 0);
+      // 缩到 1/1.6 以控制 base64 大小
+      var small = document.createElement('canvas');
+      small.width = Math.round(W / 1.6); small.height = Math.round(H / 1.6);
+      var sg = small.getContext('2d');
+      sg.drawImage(out, 0, 0, small.width, small.height);
+      rep.push('IMG:' + small.toDataURL('image/png'));
+      flush(rep.join('\n'));
+    } catch (e) { flush('EXCEPTION ' + e + '\n' + (e.stack || '')); }
+  }
+  window.addEventListener('load', function () { setTimeout(run, 3600); });
+  setTimeout(function () { if (!document.getElementById('__diag')) run(); }, 9000);
+})();
+</script>
+
+</body>
+</html>

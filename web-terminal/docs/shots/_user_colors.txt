@@ -1,0 +1,21 @@
+brightstrip y=100      rgb=(30,100,114) lum=81
+brightstrip y=200      rgb=(29,99,113) lum=81
+brightstrip y=300      rgb=(29,99,113) lum=80
+brightstrip y=450      rgb=(30,102,116) lum=83
+brightstrip y=550      rgb=(29,101,115) lum=82
+brightstrip y=650      rgb=(31,109,120) lum=87
+brightstrip y=700      rgb=(30,107,117) lum=85
+faintline y=100        rgb=(31,108,123) lum=87
+faintline y=300        rgb=(31,109,124) lum=88
+faintline y=500        rgb=(31,110,126) lum=89
+faintline y=650        rgb=(32,118,130) lum=93
+dark_east              rgb=(14,30,35) lum=26
+dark_east2             rgb=(14,30,35) lum=26
+tail_mid               rgb=(15,39,45) lum=33
+tail_far               rgb=(43,36,40) lum=40
+north_r=250            rgb=(31,111,122) lum=88
+north_r=300            rgb=(31,111,123) lum=88
+north_r=350            rgb=(30,105,119) lum=85
+north_r=400            rgb=(30,105,120) lum=85
+north_r=450            rgb=(30,105,120) lum=85
+north_r=500            rgb=(29,100,114) lum=81
